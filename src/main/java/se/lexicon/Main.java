@@ -91,7 +91,6 @@ public class Main {
 
     }
 
-
     public static void readTextFile() {
         // Official documentation: https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html
         // https://docs.oracle.com/javase/tutorial/essential/io/path.html
@@ -131,10 +130,8 @@ public class Main {
             stream.forEach(s -> System.out.println(s));
 
             System.out.println("-------------------------------");
-        } catch (NoSuchFileException e) {
-            System.err.println("Error: File not found - " + e.getFile());
-        } catch (InvalidPathException e) {
-            System.err.println("Error: Invalid file path - " + e.getMessage());
+        } catch (NoSuchFileException | InvalidPathException e) {
+            System.err.println("Error: File not found or invalid path - " + e.getMessage());
         } catch (SecurityException e) {
             System.out.println("Error: Permission denied.");
         } catch (IOException e) {
@@ -144,8 +141,18 @@ public class Main {
             System.out.println("Unexpected Exception: " + e);
         }
 
-
+        /*
+        ✅ When to Use Multi-Catch?
+                When different exceptions require the same handling logic.
+                When you want to reduce code duplication.
+                When the exceptions are not related hierarchically (i.e., one is not a subclass of another).
+        🛑 When NOT to Use Multi-Catch?
+                If exceptions need different handling logic, use separate catch blocks.
+                If exceptions share a superclass, it's better to catch the superclass instead.
+         */
     }
+
+
 
 
 }
