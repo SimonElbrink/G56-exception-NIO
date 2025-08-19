@@ -1,15 +1,15 @@
 package se.lexicon;
 
 import java.io.BufferedReader;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.sql.DriverManager;
+import java.io.IOException;
+import java.nio.file.*;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.InputMismatchException;
+import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Stream;
 
 public class Main {
     public static void main(String[] args) {
@@ -20,23 +20,25 @@ public class Main {
 //        DriverManager.getConnection("jdbc:mysql://localhost:3306/mydb","user","password");
 
         // Unchecked-Exception
-        int[] numbers = {1,2,3,4};
+        int[] numbers = {1, 2, 3, 4};
 //        System.out.println(numbers[10]);
 
 //        System.out.println("You Entered: " + takeDecimalInput());
 
-        LocalDate userDate = getDate();
-        System.out.println("You Entered: " + userDate);
+//        LocalDate userDate = getDate();
+//        System.out.println("You Entered: " + userDate);
+
+        readTextFile();
 
     }
 
 
-    public static Double takeDecimalInput(){
-        Scanner scanner  = new Scanner(System.in);
+    public static Double takeDecimalInput() {
+        Scanner scanner = new Scanner(System.in);
         Double number = null;
 
-        while (true){
-            try{
+        while (true) {
+            try {
                 System.out.println("Enter a Number: ");
                 number = scanner.nextDouble(); // ⇦ May throw InputMismatchException
 
@@ -47,7 +49,7 @@ public class Main {
 
                 break; // Exit loop if valid input is entered
 
-            }catch (InputMismatchException exception){
+            } catch (InputMismatchException exception) {
                 scanner.next(); // Clear the invalid input from the scanner buffer and allow for new input
 
                 exception.printStackTrace(); // Debugging: Prints exception details
@@ -59,17 +61,14 @@ public class Main {
         return number;
     }
 
-
-
-
-    public static LocalDate getDate(){
-        Scanner scanner  = new Scanner(System.in);
+    public static LocalDate getDate() {
+        Scanner scanner = new Scanner(System.in);
         LocalDate date = null;
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
 
 
-        while(true) {
-            try{
+        while (true) {
+            try {
 
 //                scanner.close();
                 System.out.print("📅 Enter a date (YYYY-MM-DD): ");
@@ -79,9 +78,9 @@ public class Main {
 
                 break; // Exit loop if valid input is entered
 
-            }catch (DateTimeParseException e){
+            } catch (DateTimeParseException e) {
                 System.out.println("❌ Invalid date format! Please enter in YYYY-MM-DD format.");
-            }catch (IllegalStateException e){
+            } catch (IllegalStateException e) {
                 System.out.println("⚠ Scanner was closed. Restarting scanner...");
                 break;
             }
@@ -93,6 +92,60 @@ public class Main {
     }
 
 
+    public static void readTextFile() {
+        // Official documentation: https://docs.oracle.com/javase/8/docs/api/java/nio/file/Files.html
+        // https://docs.oracle.com/javase/tutorial/essential/io/path.html
+
+        // What is the difference between absolute path and relative path?
+        // Absolute path: A complete path from the root directory to the file.
+        // Relative path: A path relative to the current working directory.
+
+            /*
+                Absolute Path:
+                A complete path from the root directory.
+                Specifies the full path to the file or directory.
+                Always starts from the root (C:\, /, D:\, etc.).
+
+                Relative Path:
+                A path relative to the current working directory.
+                Shorter and more flexible than absolute paths.
+                Does not start with a root (C:\, /, etc.).
+
+                Use absolute paths when the file location is fixed.
+                Use relative paths when working with files in project directories or when portability is needed.
+             */
+        try {
+            BufferedReader reader = Files.newBufferedReader(Paths.get("dir/lastnames.txt"));
+            reader.lines()
+                    .forEach(s -> System.out.println(s));
+
+            System.out.println("-------------------------------");
+
+            Path path = Paths.get("dir/asdasdasd");
+            List<String> allLines = Files.readAllLines(path);
+            allLines.forEach(s -> System.out.println(s));
+
+            System.out.println("-------------------------------");
+
+            Stream<String> stream = Files.lines(path);
+            stream.forEach(s -> System.out.println(s));
+
+            System.out.println("-------------------------------");
+        } catch (NoSuchFileException e) {
+            System.err.println("Error: File not found - " + e.getFile());
+        } catch (InvalidPathException e) {
+            System.err.println("Error: Invalid file path - " + e.getMessage());
+        } catch (SecurityException e) {
+            System.out.println("Error: Permission denied.");
+        } catch (IOException e) {
+            System.out.println("IOException: Something went wrong while reading the file.");
+            e.printStackTrace();
+        } catch (Exception e) {
+            System.out.println("Unexpected Exception: " + e);
+        }
+
+
+    }
 
 
 }
