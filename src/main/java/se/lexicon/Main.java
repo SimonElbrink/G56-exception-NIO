@@ -28,8 +28,9 @@ public class Main {
 //        LocalDate userDate = getDate();
 //        System.out.println("You Entered: " + userDate);
 
-        readTextFile();
+//        readTextFile();
 
+        readImageAndCopy();
     }
 
 
@@ -150,6 +151,28 @@ public class Main {
                 If exceptions need different handling logic, use separate catch blocks.
                 If exceptions share a superclass, it's better to catch the superclass instead.
          */
+    }
+
+
+    public static void readImageAndCopy(){
+        try {
+            Path sourcePath = Paths.get("source/java_logo.png");
+            Path destinationPath = Paths.get("destination/java_logo.png");
+//            Files.copy(sourcePath,destinationPath);
+            Files.copy(sourcePath,destinationPath, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.COPY_ATTRIBUTES);
+
+            System.out.println("File copied successfully!");
+
+
+        } catch (IOException e) {
+            System.err.println("IOException: An error occurred while copying the file - " + e.getMessage());
+        }
+        catch (Exception e){
+            System.err.println("Unexpected Exception: " + e.getClass().getSimpleName());
+            e.printStackTrace(); // Prints stack trace for debugging
+        }
+
+
     }
 
 
