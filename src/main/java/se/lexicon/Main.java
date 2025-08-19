@@ -1,6 +1,7 @@
 package se.lexicon;
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.IOException;
 import java.nio.file.*;
 import java.time.LocalDate;
@@ -29,8 +30,10 @@ public class Main {
 //        System.out.println("You Entered: " + userDate);
 
 //        readTextFile();
+//        readImageAndCopy();
+//        writeTextToFile();
+        writeTextToFileNew();
 
-        readImageAndCopy();
     }
 
 
@@ -153,7 +156,6 @@ public class Main {
          */
     }
 
-
     public static void readImageAndCopy(){
         try {
             Path sourcePath = Paths.get("source/java_logo.png");
@@ -172,10 +174,56 @@ public class Main {
             e.printStackTrace(); // Prints stack trace for debugging
         }
 
-
     }
 
 
+    public static void writeTextToFile(){
+
+        BufferedWriter writer = null;
+        Path filePath = Paths.get("dir/skills.txt");
+
+        try {
+            writer = Files.newBufferedWriter(filePath, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+            writer.append("Spring");
+            writer.newLine();
+
+            System.out.println("Data written successfully!");
+        } catch (IOException e) {
+            // Handle file I/O exceptions (e.g., file not found, write failure)
+            e.printStackTrace();
+        } finally {
+            // A `finally` block is a special block that always executes, regardless of whether an exception occurs or not.
+            // It is commonly used for resource cleanup (e.g., closing files, network connections, database connections).
+
+            // ✅ The `finally` block ensures that resources are always released, even if an exception occurs.
+            if (writer != null){
+                try{
+                    writer.close();  // Properly close the writer
+                } catch (IOException e) {
+                    e.printStackTrace(); // Handle errors while closing the writer
+                }
+            }
+        }
+
+
+    }
+
+    public static void writeTextToFileNew(){
+        Path filePath = Paths.get("dir/skills.txt");
+
+        // In order to make the code cleaner and more readable, we can use the try-with-resources statement.
+        try(BufferedWriter writer = Files.newBufferedWriter(filePath, StandardOpenOption.CREATE, StandardOpenOption.APPEND)){
+
+            writer.append("Programing").append("\n");
+
+            System.out.println("Data written successfully!");
+        }
+        catch (IOException e){
+
+        }
+
+
+    }
 
 
 }
